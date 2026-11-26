@@ -1,0 +1,258 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(167, 139, 250, 0.18), transparent 32%),
+    radial-gradient(circle at 90% 85%, rgba(245, 158, 11, 0.10), transparent 30%),
+    linear-gradient(135deg, #f5f3ff, #f8faff 55%, #f0edff);
+  color: #172554;
+}
+
+.form-page {
+  min-height: 100vh;
+  padding: 25px 7%;
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 45px;
+}
+
+.brand {
+  color: #172554;
+  font-size: 27px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.7px;
+
+  span {
+    color: #7c3aed;
+  }
+}
+
+.back-link {
+  color: #6b5b91;
+  text-decoration: none;
+  font-weight: 650;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  transition: 0.25s;
+
+  &:hover {
+    color: #7c3aed;
+    background: #ede9fe;
+    transform: translateX(-3px);
+  }
+}
+
+.form-container {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 42px 45px;
+  background: linear-gradient(145deg, #ffffff, #fcfbff);
+  border: 1px solid #e5defa;
+  border-top: 5px solid #8b5cf6;
+  border-radius: 22px;
+  box-shadow:
+    0 20px 55px rgba(49, 32, 100, 0.09),
+    0 5px 15px rgba(124, 58, 237, 0.04);
+  transition: box-shadow 0.3s;
+
+  &:hover {
+    box-shadow: 0 24px 60px rgba(49, 32, 100, 0.13);
+  }
+}
+
+.form-heading {
+  margin-bottom: 32px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #eee9fa;
+
+  .eyebrow {
+    display: inline-block;
+    padding: 7px 12px;
+    color: #7137cf;
+    background: #f0eaff;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    margin: 15px 0 9px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #172554;
+  }
+
+  p {
+    color: #85849a;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+.form-group {
+  margin-bottom: 24px;
+
+  label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #29345b;
+    font-size: 14px;
+
+    span {
+      color: #e05252;
+    }
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e3def1;
+    border-radius: 11px;
+    background: #f9f8ff;
+    color: #263454;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.25s;
+
+    &:hover {
+      border-color: #b9a4ed;
+      background: #fff;
+    }
+
+    &:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+      background: #fff;
+    }
+
+    &::placeholder {
+      color: #aaa5ba;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+}
+
+.field-error {
+  display: block;
+  margin-top: 7px;
+  color: #dc4545;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.form-message {
+  padding: 14px 16px;
+  margin: 15px 0;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.error-message {
+  background: #fff0f0;
+  color: #c53030;
+  border: 1px solid #ffd4d4;
+}
+
+.success-message {
+  background: #eafaf2;
+  color: #16834f;
+  border: 1px solid #c7f0d9;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 34px;
+  padding-top: 23px;
+  border-top: 1px solid #eee9fa;
+
+  a,
+  button {
+    padding: 13px 24px;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .cancel-button {
+    color: #655b7d;
+    background: #f1eff8;
+    border: 1px solid #e5e0f0;
+
+    &:hover {
+      background: #e8e2f5;
+      transform: translateY(-2px);
+    }
+  }
+
+  button {
+    border: none;
+    color: #fff;
+    background: linear-gradient(135deg, #8052e8, #6333c7);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.22);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(124, 58, 237, 0.32);
+      background: linear-gradient(135deg, #7040d8, #5426b7);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .form-page {
+    padding: 20px 15px;
+  }
+
+  .form-header {
+    margin-bottom: 30px;
+  }
+
+  .form-container {
+    padding: 27px 20px;
+  }
+
+  .form-heading h1 {
+    font-size: 25px;
+  }
+
+  .form-actions {
+    gap: 10px;
+
+    a,
+    button {
+      padding: 12px 17px;
+    }
+  }
+}

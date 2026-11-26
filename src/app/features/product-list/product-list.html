@@ -1,0 +1,283 @@
+
+<div class="shop-dashboard">
+
+  <!-- Header -->
+  <header class="shop-header">
+
+    <a routerLink="/products" class="brand">
+      <span class="brand-icon">S</span>
+      <span>ShopEasy</span>
+    </a>
+
+    <div class="header-right">
+      <div class="user-info">
+        <div class="user-avatar">
+          {{ currentUser()?.firstName?.charAt(0) || 'U' }}
+        </div>
+
+        <div class="user-details">
+          <span>Welcome back,</span>
+          <strong>{{ currentUser()?.firstName || 'User' }}</strong>
+        </div>
+      </div>
+
+      <button class="logout-button" (click)="logout()">
+        Logout <span>↗</span>
+      </button>
+    </div>
+
+    
+
+  </header>
+
+  <main class="dashboard-content">
+
+    <!-- Global error -->
+    @if (globalError()) {
+      <div class="global-error">
+        <span>{{ globalError() }}</span>
+        <button (click)="dismissGlobalError()">×</button>
+      </div>
+    }
+    <!-- Success message -->
+@if (successMessage()) {
+  <div class="success-message">
+    <span>✓ {{ successMessage() }}</span>
+    <button (click)="successMessage.set('')">×</button>
+  </div>
+}
+
+    <!-- Page heading -->
+    <section class="welcome-section">
+
+      <div>
+        <span class="section-eyebrow">YOUR SHOPPING SPACE</span>
+        <h1>Discover something <span>great.</span></h1>
+        <p>Explore our collection and find products you'll love.</p>
+      </div>
+
+      <a routerLink="/products/new" class="add-product-button">
+        <span>+</span> Add Product
+      </a>
+
+    </section>
+
+    <!-- Search and filters -->
+    <section class="filter-section">
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+
+        <input
+          type="search"
+          placeholder="Search products..."
+          [value]="searchValue()"
+          (input)="onSearch($event)"
+        />
+
+        @if (searchValue()) {
+          <button
+            class="clear-search"
+            (click)="clearSearch()"
+          >
+            ×
+          </button>
+        }
+      </div>
+
+      <div class="category-filter">
+        <span>Category</span>
+
+        <select
+          [value]="selectedCategory()"
+          (change)="onCategoryChange($event)"
+        >
+          <option value="">All Categories</option>
+
+          @for (category of categories(); track category.slug) {
+            <option [value]="category.slug">
+              {{ category.name }}
+            </option>
+          }
+        </select>
+      </div>
+
+    </section>
+
+    <!-- Product heading -->
+    <section class="products-heading">
+      <div>
+        <h2>Our Products</h2>
+        <p>
+          @if (!loading()) {
+            {{ total() }} products available
+          } @else {
+            Discovering products...
+          }
+        </p>
+      </div>
+
+      <span class="collection-label">CURATED COLLECTION</span>
+    </section>
+
+    <!-- Loading state -->
+    @if (loading()) {
+
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <h3>Finding your favourites...</h3>
+        <p>Please wait while we load the products.</p>
+      </div>
+
+    }
+
+    <!-- Error state -->
+    @else if (error()) {
+
+      <div class="empty-state error-state">
+        <div class="empty-icon">!</div>
+        <h3>Something went wrong</h3>
+        <p>{{ error() }}</p>
+        <button class="retry-button" (click)="requestProducts()">
+          Try Again
+        </button>
+      </div>
+
+    }
+
+    <!-- Empty state -->
+    @else if (products().length === 0) {
+
+      <div class="empty-state">
+        <div class="empty-icon">⌕</div>
+        <h3>No products found</h3>
+        <p>Try another search term or select a different category.</p>
+      </div>
+
+    }
+
+    <!-- Product grid -->
+    @else {
+
+      <section class="product-grid">
+
+        @for (product of products(); track product.id) {
+
+          <article class="product-card">
+
+            <div class="product-image">
+
+              <a [routerLink]="['/products', product.id]"
+              [state]="{ selectedProduct: product }">
+                <img
+                  [src]="product.thumbnail"
+                  [alt]="product.title"
+                  loading="lazy"
+                />
+              </a>
+
+              <span class="category-tag">
+                {{ product.category }}
+              </span>
+
+              <button
+                    class="edit-icon"
+                    (click)="editProduct(product)"
+                    aria-label="Edit product"
+                    >
+                    ✎
+                    </button>
+
+            </div>
+
+            <div class="product-information">
+
+              <a
+                class="product-title"
+                [routerLink]="['/products', product.id]"
+                [state]="{ selectedProduct: product }"
+              >
+                {{ product.title }}
+              </a>
+
+              <div class="rating-row">
+                <span class="star">★</span>
+                <strong>{{ product.rating }}</strong>
+                <span class="rating-label">Customer rating</span>
+              </div>
+
+              <div class="product-bottom">
+
+                <div class="price">
+                  <span>₹</span>{{ product.price }}
+                </div>
+
+                <button
+                  class="delete-button"
+                  (click)="deleteProduct(product)"
+                  aria-label="Delete product"
+                >
+                  Delete
+                </button>
+
+              </div>
+
+              <a
+                class="view-details"
+                [routerLink]="['/products', product.id]"
+                [state]="{ selectedProduct: product }"
+              >
+                View details <span>→</span>
+              </a>
+
+            </div>
+
+          </article>
+
+        }
+
+      </section>
+
+      <!-- Pagination -->
+      <section class="pagination-section">
+
+        <span class="pagination-info">
+          Showing {{ products().length }} of {{ total() }} products
+        </span>
+
+        <div class="pagination-controls">
+
+          <button
+            class="page-button"
+            [disabled]="page() === 1"
+            (click)="previousPage()"
+          >
+            ← Previous
+          </button>
+
+          <span class="page-number">
+            Page <strong>{{ page() }}</strong> of {{ totalPages() }}
+          </span>
+
+          <button
+            class="page-button next-button"
+            [disabled]="page() >= totalPages()"
+            (click)="nextPage()"
+          >
+            Next →
+          </button>
+
+        </div>
+
+      </section>
+
+    }
+
+  </main>
+
+  <footer class="shop-footer">
+    <span>© 2026 ShopEasy</span>
+    <span>Making everyday shopping easier.</span>
+  </footer>
+
+</div>

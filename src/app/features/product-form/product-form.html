@@ -1,0 +1,75 @@
+<div class="form-page">
+  <header class="form-header">
+    <a routerLink="/products" class="brand">ShopEasy<span>.</span></a>
+    <a routerLink="/products" class="back-link">← Back to products</a>
+  </header>
+
+  <main class="form-container">
+    <div class="form-heading">
+      <span class="eyebrow">PRODUCT MANAGEMENT</span>
+      <h1>{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h1>
+      <p>Enter the product details below.</p>
+    </div>
+
+    @if (loading()) {
+      <p>Loading product details...</p>
+    } @else {
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+          <label>Product title *</label>
+          <input type="text" formControlName="title"
+                 placeholder="Enter product title">
+
+          @if (productForm.controls.title.touched &&
+               productForm.controls.title.invalid) {
+            <small class="field-error">Product title is required.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Price (₹) *</label>
+          <input type="number" formControlName="price"
+                 min="0.01" step="0.01" placeholder="Enter price">
+
+          @if (productForm.controls.price.touched &&
+               productForm.controls.price.invalid) {
+            <small class="field-error">Enter a price greater than zero.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Category *</label>
+          <select formControlName="category">
+            <option value="">Select category</option>
+            @for (category of categories(); track category.slug) {
+              <option [value]="category.slug">{{ category.name }}</option>
+            }
+          </select>
+
+          @if (productForm.controls.category.touched &&
+               productForm.controls.category.invalid) {
+            <small class="field-error">Please select a category.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea rows="5" formControlName="description"
+                    placeholder="Enter product description"></textarea>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="form-message error-message">{{ errorMessage() }}</div>
+        }
+
+        <div class="form-actions">
+          <a routerLink="/products" class="cancel-button">Cancel</a>
+          <button type="submit" [disabled]="saving()">
+            {{ saving() ? 'Saving...' : isEditMode ? 'Save Changes' : 'Add Product' }}
+          </button>
+        </div>
+      </form>
+    }
+  </main>
+</div>

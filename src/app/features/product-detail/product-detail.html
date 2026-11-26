@@ -1,0 +1,160 @@
+
+<div class="detail-page">
+
+  <header class="detail-header">
+    <a routerLink="/products" class="brand">
+      <span class="brand-icon">S</span>
+      ShopEasy
+    </a>
+
+    <a
+  routerLink="/products"
+  [state]="product()?.isLocal ? { savedProduct: product(), action: 'add' } : {}"
+  class="back-link"
+>
+  ← Back to products
+</a>
+  </header>
+
+  <main class="detail-container">
+
+    @if (loading()) {
+      <div class="detail-state">
+        <div class="loading-spinner"></div>
+        <h3>Loading product details...</h3>
+      </div>
+    }
+
+    @else if (notFound()) {
+      <div class="detail-state not-found">
+        <div class="not-found-icon">404</div>
+        <h1>Product not found</h1>
+        <p>Sorry, we couldn't find the product you're looking for.</p>
+        <a routerLink="/products" class="primary-button">
+          Back to products
+        </a>
+      </div>
+    }
+
+    @else if (error()) {
+      <div class="detail-state">
+        <h2>Something went wrong</h2>
+        <p>{{ error() }}</p>
+        <a routerLink="/products" class="primary-button">
+          Back to products
+        </a>
+      </div>
+    }
+
+    @else if (product(); as item) {
+
+      <div class="breadcrumb">
+        <a routerLink="/products">Home</a>
+        <span>/</span>
+        <span>Products</span>
+        <span>/</span>
+        <strong>{{ item.title }}</strong>
+      </div>
+
+      <section class="product-detail-card">
+
+        <div class="gallery">
+
+          <div class="main-image">
+            <img
+              [src]="selectedImage() || item.thumbnail"
+              [alt]="item.title"
+            />
+          </div>
+
+          <div class="thumbnail-list">
+            @for (image of item.images; track image) {
+              <button
+                class="thumbnail"
+                [class.active]="selectedImage() === image"
+                (click)="selectImage(image)"
+                [attr.aria-label]="'View product image'"
+              >
+                <img [src]="image" [alt]="item.title" />
+              </button>
+            }
+          </div>
+
+        </div>
+
+        <div class="product-details">
+
+          <span class="category-label">
+            {{ item.category }}
+          </span>
+
+          <h1>{{ item.title }}</h1>
+
+          <div class="rating">
+            <span>★</span>
+            <strong>{{ item.rating }}</strong>
+            <span class="rating-text">Product rating</span>
+          </div>
+
+          <div class="detail-divider"></div>
+
+          <div class="detail-price">
+            <span class="currency">₹</span>{{ item.price }}
+          </div>
+
+          <p class="description">
+            {{ item.description }}
+          </p>
+
+          <div class="detail-divider"></div>
+
+          <div class="specifications">
+
+            <div class="spec-row">
+              <span>Brand</span>
+              <strong>{{ item.brand || 'Not specified' }}</strong>
+            </div>
+
+            <div class="spec-row">
+              <span>Category</span>
+              <strong>{{ item.category }}</strong>
+            </div>
+
+            <div class="spec-row">
+              <span>Available stock</span>
+              <strong>{{ item.stock }} units</strong>
+            </div>
+
+            <div class="spec-row">
+              <span>Product ID</span>
+              <strong>#{{ item.id }}</strong>
+            </div>
+
+          </div>
+
+          <div class="stock-status" [class.out-of-stock]="item.stock === 0">
+            <span class="stock-dot"></span>
+            {{ item.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+          </div>
+
+          <a
+  routerLink="/products"
+  [state]="item.isLocal ? { savedProduct: item, action: 'add' } : {}"
+  class="continue-button"
+>
+  ← Continue shopping
+</a>
+
+        </div>
+
+      </section>
+
+    }
+
+  </main>
+
+  <footer class="detail-footer">
+    © 2026 ShopEasy · Making everyday shopping easier.
+  </footer>
+
+</div>
